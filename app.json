@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.yourname.haitouyuutai",
+      "bundleIdentifier": "com.ebihara.yuutaijoho",
       "buildNumber": "1",
       "supportsTablet": false
     },
@@ -21,7 +21,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.yourname.haitouyuutai",
+      "package": "com.ebihara.yuutaijoho",
       "versionCode": 1
     },
     "web": {

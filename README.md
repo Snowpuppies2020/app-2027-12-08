@@ -45,7 +45,7 @@ npx expo-doctor
 
 ## 実機ビルド（EAS は使わずローカルで）
 
-ビルド前に **app.json の `android.package` と `ios.bundleIdentifier`（今は `com.yourname.haitouyuutai`）を自分の名前入りに変更**する（例: `com.taroyamada.haitouyuutai`）。そのままだと他人と重複して署名に失敗することがある。
+ビルド前に **app.json の `android.package` と `ios.bundleIdentifier`（今は `com.ebihara.yuutaijoho`）を自分の名前入りに変更**する（例: `com.taroyamada.haitouyuutai`）。そのままだと他人と重複して署名に失敗することがある。
 
 ### Android（APK）
 
