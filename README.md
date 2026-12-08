@@ -49,15 +49,46 @@ npx expo-doctor
 
 ### Android（APK）
 
-署名鍵（Keystore）の作成と `android/` の署名設定は講習資料 第5章の手順に従う。鍵ファイル（`*.jks`）とパスワードは Git に入れない（`.gitignore` 済み）。
+署名は `plugins/withReleaseSigning.js`（app.json に登録済み）が `android/` に自動で設定する。鍵とパスワードは Git に入れない（`credentials/`・`*.keystore` は `.gitignore` 済み）。
+
+1. 署名鍵を作る（初回だけ・自分のターミナルで。パスワードは自分で入力）
 
 ```bash
-npx expo prebuild --platform android
+mkdir -p credentials
 ```
 
 ```bash
-npx expo run:android --variant release
+keytool -genkeypair -v -storetype PKCS12 -keystore credentials/release.keystore -alias release -keyalg RSA -keysize 2048 -validity 10000
 ```
+
+2. `~/.gradle/gradle.properties`（Windows は `C:\Users\ユーザー名\.gradle\gradle.properties`）に書く
+
+```
+YUUTAI_UPLOAD_STORE_FILE=credentials/release.keystore
+YUUTAI_UPLOAD_KEY_ALIAS=release
+YUUTAI_UPLOAD_STORE_PASSWORD=鍵ストアのパスワード
+YUUTAI_UPLOAD_KEY_PASSWORD=鍵のパスワード
+```
+
+3. android/ を生成して APK を作る
+
+```bash
+npx expo prebuild --platform android --clean
+```
+
+```bash
+cd android && ./gradlew assembleRelease
+```
+
+（Windows は `gradlew.bat assembleRelease`）。APK は `android/app/build/outputs/apk/release/app-release.apk`。
+
+4. USB デバッグを ON にしたスマホをつないで入れる
+
+```bash
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+```
+
+更新版は app.json の `android.versionCode` を1上げてから 3→4。鍵は毎回同じものを使う（違う鍵だと上書きできない）。
 
 ### iPhone（Mac + Xcode）
 
